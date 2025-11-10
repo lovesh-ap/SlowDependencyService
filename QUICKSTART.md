@@ -69,6 +69,23 @@ curl --max-time 10 http://localhost:8091/api/data
 curl -X POST http://localhost:8091/_config/state/fast
 ```
 
+## Automatic State Toggle
+
+For long-running tests or demonstrations, automatically toggle the state at regular intervals:
+
+```bash
+# Toggle every 30 minutes (default)
+./toggle-state.sh 30
+
+# Toggle every 60 minutes (1 hour)
+./toggle-state.sh 60
+
+# Toggle every 5 minutes (for quick testing)
+./toggle-state.sh 5
+```
+
+The script will continuously toggle between SLOW and FAST modes until stopped with Ctrl+C.
+
 ## Integration with CoreService
 
 Configure your CoreService to call:

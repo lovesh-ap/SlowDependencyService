@@ -9,6 +9,7 @@ This application serves as a controlled downstream dependency that can toggle be
 ## Features
 
 - ✅ **Configurable Behavior**: Toggle between FAST and SLOW modes via REST API
+- ✅ **Automatic State Toggle**: Script to automatically switch states at configurable intervals
 - ✅ **Realistic Simulation**: Simulates network timeouts without returning responses in SLOW mode
 - ✅ **Comprehensive Logging**: Detailed logging of all requests and state changes
 - ✅ **Thread-Safe**: Uses atomic operations for state management
@@ -219,6 +220,45 @@ done
    ```bash
    curl http://localhost:8091/api/data
    ```
+
+### Scenario 5: Automatic State Toggle
+
+For long-running tests or demonstrations, use the automatic state toggle script:
+
+```bash
+# Toggle state every 30 minutes (default)
+./toggle-state.sh 30
+
+# Toggle state every 60 minutes (1 hour)
+./toggle-state.sh 60
+
+# Toggle state every 5 minutes (for testing)
+./toggle-state.sh 5
+```
+
+The script will:
+- Check if the service is running
+- Display current state
+- Automatically toggle between SLOW and FAST at the specified interval
+- Log all state changes with timestamps
+- Can be stopped with Ctrl+C
+
+**Example output**:
+```
+======================================================================
+  SlowDependencyService - Automatic State Toggle
+======================================================================
+  Service URL: http://localhost:8091
+  Toggle Interval: 30 minutes (1800 seconds)
+  Start Time: 2025-11-10 15:30:00
+======================================================================
+
+[INFO] 2025-11-10 15:30:00 - Checking if SlowDependencyService is running...
+[SUCCESS] 2025-11-10 15:30:00 - Service is running
+[INFO] 2025-11-10 15:30:00 - Initial state: FAST
+[INFO] 2025-11-10 15:30:00 - Starting automatic state toggle...
+[INFO] 2025-11-10 15:30:00 - Next toggle scheduled at: 2025-11-10 16:00:00
+```
 
 ## Logging
 
